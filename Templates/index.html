@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Scraper</title>
+</head>
+<body>
+    <h1>Scraped Products</h1>
+
+    <!-- SCRAPE BUTTON -->
+    <form method="POST" action="/scrape">
+        <button type="submit">🔄 Scrape Now</button>
+    </form>
+
+    <hr>
+
+    <!-- PRODUCT LIST -->
+    <ul>
+    {% for name, price in products %}
+        <li>
+            <strong>{{ name }}</strong> — £{{ price }}
+            <a href="/history/{{ name }}">📈 history</a>
+        </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
